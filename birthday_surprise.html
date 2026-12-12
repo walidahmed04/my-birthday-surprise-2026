@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170f24">
+<title>A Little Birthday Surprise</title>
+<style>
+:root{--bg:#170f24;--pink:#ff8fb8;--cream:#fff3ed;--gold:#ffd99a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#51304f 0%,#24172f 42%,#100d1a 100%);overflow-x:hidden}
+#stars,.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.card{width:min(680px,100%);padding:clamp(25px,6vw,54px);text-align:center;border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 25px 90px #0008;backdrop-filter:blur(12px)}
+.kicker{font:600 11px/1.5 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.04;margin:16px 0;color:#fff0e9;font-weight:normal}
+h1 span{color:var(--pink);font-style:italic}
+p{font-size:clamp(1rem,2.7vw,1.18rem);line-height:1.8;color:#f5e5e8}
+button{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(100deg,#ff8fb8,#ffd0a8);color:#281526;font:700 13px Arial,sans-serif;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 28px #ff8fb844;transition:transform .2s}
+button:hover{transform:translateY(-2px) scale(1.02)}
+#intro{display:block}
+#surprise{display:none}
+.envelope{font-size:65px;margin:22px 0;filter:drop-shadow(0 8px 18px #ff8fb855);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.cake{font-size:76px;margin:12px 0;animation:bob 3s ease-in-out infinite}
+.rule{width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+.letter{max-width:520px;margin:0 auto;text-align:left;white-space:pre-line}
+.signature{color:var(--pink);font-style:italic;text-align:right;margin-top:22px}
+.small{font:12px Arial,sans-serif;color:#d8c4d3;margin-top:25px}
+#musicNote{font:11px Arial,sans-serif;color:#d8c4d3;margin-top:12px}
+.heart{position:fixed;bottom:-30px;z-index:0;animation:floatUp linear forwards;opacity:.0;pointer-events:none}
+@keyframes floatUp{10%{opacity:.6}90%{opacity:.4}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.burst{position:fixed;z-index:3;pointer-events:none;font-size:18px;animation:burst 1.6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="confetti" id="confetti"></div>
+<main>
+<section class="card" id="intro">
+  <div class="kicker">A little surprise, made just for you</div>
+  <div class="envelope">💌</div>
+  <h1>Hey, <span id="herNameIntro">Birthday Star</span>…</h1>
+  <p>Someone has a little something waiting for you.<br>Open it whenever you have a quiet moment.</p>
+  <button id="openBtn">OPEN YOUR SURPRISE ✨</button>
+  <div class="small">A tiny page, with a whole lot of good wishes.</div>
+</section>
+
+<section class="card" id="surprise">
+  <div class="kicker">Today is all about you</div>
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday,<br><span id="herNameTitle">Beautiful Human</span>!</h1>
+  <p>May your day be filled with joys, warm moments, unexpected smiles and all the things that make you happy.</p>
+  <div class="rule"></div>
+  <div class="letter" id="letter">
+ Amar Tasmaih.... Many Many Happy returns of the day. Aro ekta birthday gelo tmr, ami kichui korte pari nai tmr jonno. Prottekbar ei ami poristhitir shikar. Kintu In Sha Allah, opekkhar prohor ekdin furabe... 
+ Joto dhorner distance ache shob nai hoye jabe In Sha Allah.<br> 
+ Jai houk, Notun ekta bochor er shuru... Sobar age Allahr kase chawa Tmr Shushthota. Dua kori Shamner din gula jeno tmr jonno aro shundor, aro shukher hoi. Shob koshto dur hoye jak. Tmr dream, goal shob kisu jeno shundor vabe bastob hoye uthe. Always tmke ami hashi khusi dekhte chai. 
+ Tmi Hashi Khushi thakle,tmr bacchamu kora dekhle ami valo thaki...always tmre emn dekhte chai . R Tmr Birthday gift o ache amr kache. That's a Surprise. Ekhon to parcel korle r recive korte parba na, eijonno ekhon r parcel kortesi na...
+ exm shesh houk pore parcel korbo ba nij hat e tmr kache Hand Over korbo.<br><br>I love you Sweetheart. Love you more than my life. 
+
+  </div>
+  <div class="signature">With lots of warm wishes,<br><span id="senderName">Your Person</span> </div>
+  <div class="rule"></div>
+  <button id="againBtn">WATCH THE MAGIC AGAIN ✨</button>
+  
+  
+</section>
+</main>
+<audio id="music" loop>
+ <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_946b4e9f3a.mp3" type="audio/mpeg">
+</audio>
+<script>
+// PERSONALIZE THESE THREE VALUES:
+const HER_NAME = "Amar TASMIAH";
+const YOUR_NAME = "Tmr WALID";
+// You can also replace the birthday message in the HTML above.
+document.getElementById("herNameIntro").textContent=HER_NAME;
+document.getElementById("herNameTitle").textContent=HER_NAME;
+document.getElementById("senderName").textContent=YOUR_NAME;
+
+const stars=document.getElementById("stars");
+for(let i=0;i<95;i++){let s=document.createElement("i");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=Math.random()*3+"s";stars.appendChild(s)}
+function floatHeart(){let h=document.createElement("div");h.className="heart";h.textContent=["♡","♥","✦","✨"][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+"%";h.style.fontSize=(12+Math.random()*20)+"px";h.style.color=["#ff9cbe","#ffd99a","#fff0e9"][Math.floor(Math.random()*3)];h.style.animationDuration=(7+Math.random()*7)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),14500)}
+setInterval(floatHeart,650);
+function celebrate(){for(let i=0;i<55;i++){let c=document.createElement("span");c.className="burst";c.textContent=["✨","🎉","💗","✦","🎊"][Math.floor(Math.random()*5)];c.style.left=(45+Math.random()*10)+"vw";c.style.top=(35+Math.random()*20)+"vh";c.style.setProperty("--x",(Math.random()*600-300)+"px");c.style.setProperty("--y",(Math.random()*-500-60)+"px");document.body.appendChild(c);setTimeout(()=>c.remove(),1700)}}
+document.getElementById("openBtn").addEventListener("click",()=>{document.getElementById("intro").style.display="none";document.getElementById("surprise").style.display="block";celebrate();window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("againBtn").addEventListener("click",celebrate);
+document.getElementById("musicBtn").addEventListener("click",async()=>{let a=document.getElementById("music");try{if(a.paused){await a.play();document.getElementById("musicBtn").textContent="PAUSE MUSIC ♫"}else{a.pause();document.getElementById("musicBtn").textContent="PLAY MUSIC ♫"}}catch(e){document.getElementById("musicNote").textContent="Music could not load right now, but the birthday surprise still works."}});
+</script>
+</body>
+</html>
